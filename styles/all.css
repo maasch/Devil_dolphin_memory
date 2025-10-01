@@ -1,0 +1,29 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: 'arien';
+  src: url('../assets/fonts/ariendezze-webfont.woff2') format('woff2'),
+    url('../assets/fonts/ariendezze-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --Arien: 'arien', sans-serif;
+  --Irish: 'Irish Grover', sans-serif;
+  --darkRed: #8b0000;
+  --black: #000000;
+  --white: #fff;
+  --red: #ff0000;
+  --box-shadow-light: rgba(255, 0, 0, 0.3);
+  --box-shadow: rgba(255, 0, 0, 0.5);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
