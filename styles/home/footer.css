@@ -14,12 +14,34 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-block-start: 50px;
-  margin-block-end: 40px;
+  margin-block-start: 40px;
+  margin-block-end: 20px;
+  padding-block: 10px;
+  padding-inline: 30px;
+  border: 5px solid transparent;
   gap: 40px;
-  z-index: 0;
+  border-radius: 40px;
+  background: linear-gradient(var(--black)) padding-box,
+    conic-gradient(from var(--angle), var(--red), transparent, var(--red))
+      border-box;
+  transition: all 0.3s ease-in-out;
+  animation: rotate 3s linear infinite;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: true;
 }
 
+@keyframes rotate {
+  to {
+    --angle: 1turn;
+  }
+}
 .social-media a svg {
   width: 2.3rem;
   height: 2.3rem;
@@ -36,45 +58,6 @@ footer {
 .social-media a:hover {
   scale: 1.1;
   animation: glowing linear 3s infinite forwards;
-}
-.social-media::before {
-  --glow-deg: 90deg;
-  --colors: transparent, var(--darkRed);
-  content: '';
-  position: absolute;
-  background: linear-gradient(var(--glow-deg), var(--colors));
-  width: 150%;
-  height: 150%;
-  border-radius: 50px;
-  z-index: -1;
-  animation: spinBorder 2s linear infinite;
-}
-
-@keyframes spinBorder {
-  0% {
-    --glow-deg: 90deg;
-  }
-  25% {
-    --glow-deg: 180deg;
-  }
-  50% {
-    --glow-deg: -90deg;
-  }
-  75% {
-    --glow-deg: 270deg;
-  }
-  100% {
-    --glow-deg: 360deg;
-  }
-}
-.social-media::after {
-  content: '';
-  position: absolute;
-  background-color: black;
-  width: 147%;
-  height: 130%;
-  border-radius: 50px;
-  z-index: -1;
 }
 
 .rights {
