@@ -32,7 +32,6 @@ header {
   border-radius: 10px;
   animation: glowing linear 3s infinite forwards;
   box-shadow: 0 0 10px var(--box-shadow), 0 0 20px var(--box-shadow-light);
-  box-shadow: 0 0 10px var(--box-shadow), inset 0 0 20px var(--box-shadow-light);
   cursor: pointer;
   transition: all 0.3s ease-in-out;
   &:hover {

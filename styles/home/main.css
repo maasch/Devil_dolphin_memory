@@ -106,14 +106,14 @@ main {
 }
 
 .l1 {
-  background-color: #1ce172;
+  background-color: var(--green-crown-clr);
 }
 .l2 {
-  background-color: #e39920;
+  background-color: var(--gold-crown-clr);
 }
 
 .l3 {
-  background-color: #e31c29;
+  background-color: var(--red-crown-clr);
 }
 
 .crowns {
@@ -197,14 +197,14 @@ main {
 }
 
 .l1.acv {
-  background-color: rgba(28, 225, 113, 0.2);
+  background-color: var(--green-crown-clr-lighter);
 }
 .l2.acv {
-  background-color: rgb(227, 153, 32, 0.2);
+  background-color: var(--gold-crown-clr-lighter);
 }
 
 .l3.acv {
-  background-color: rgb(227, 28, 41, 0.2);
+  background-color: var(--red-crown-clr-lighter);
 }
 
 .accuracy {

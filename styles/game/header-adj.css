@@ -1,0 +1,25 @@
+header {
+  z-index: 1000;
+}
+.logo {
+  width: 180px;
+}
+.log-in-btn {
+  gap: 3px;
+  font-size: 18px;
+  padding: 3px;
+  animation: none;
+  box-shadow: 0 0 5px var(--box-shadow), 0 0 10px var(--box-shadow-light);
+  box-shadow: 0 0 5px var(--box-shadow), inset 0 0 10px var(--box-shadow-light);
+  &:hover {
+    box-shadow: 0 0 5px var(--red), 0 0 10px var(--box-shadow-light);
+    box-shadow: 0 0 5px var(--red), inset 0 0 10px var(--box-shadow-light);
+    transform: translateY(-0.5px);
+  }
+
+  &:active {
+    box-shadow: 0 0 5px var(--box-shadow), 0 0 10px var(--box-shadow-light);
+    box-shadow: 0 0 5px var(--box-shadow),
+      inset 0 0 10px var(--box-shadow-light);
+  }
+}

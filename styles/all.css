@@ -21,6 +21,12 @@
   --red: #ff0000;
   --box-shadow-light: rgba(255, 0, 0, 0.3);
   --box-shadow: rgba(255, 0, 0, 0.5);
+  --green-crown-clr: #1ce172;
+  --gold-crown-clr: #e39920;
+  --red-crown-clr: #e31c29;
+  --green-crown-clr-lighter: rgba(28, 225, 113, 0.2);
+  --gold-crown-clr-lighter: rgb(227, 153, 32, 0.2);
+  --red-crown-clr-lighter: rgb(227, 28, 41, 0.2);
 }
 
 a {

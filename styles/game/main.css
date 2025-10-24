@@ -1,0 +1,287 @@
+body {
+  padding-block-start: 91.3px;
+  height: 100vh;
+  background: radial-gradient(
+    circle at 50% 100%,
+    var(--darkRed) 0%,
+    #3c1b1b 40%,
+    var(--black) 100%
+  );
+
+  background-attachment: fixed;
+  position: relative;
+  user-select: none;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.game-title {
+  font-family: var(--Arien);
+  font-size: 16px;
+  color: var(--darkRed);
+  text-shadow: 2px 2px 4px var(--black);
+  padding-left: 30px;
+  position: relative;
+}
+
+.game-title::after {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 30px;
+  bottom: -1px;
+  width: 0%;
+  border-radius: 10px;
+  height: 2px;
+  background-color: var(--darkRed);
+  margin-top: 8px;
+  box-shadow: 0 0 10px var(--darkRed);
+  animation: takeOver 1s ease forwards;
+  animation-delay: 1s;
+}
+
+@keyframes takeOver {
+  to {
+    width: 210px;
+  }
+}
+
+.cards-cnt {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-self: center;
+  width: min(1000px, 95vw);
+  height: min(700px, 80vh);
+  gap: 8px;
+  animation: slidetoTop 0.8s linear;
+}
+
+.card {
+  width: calc((100% - (var(--cols, 4) - 1) * 8px) / var(--cols, 4));
+  height: calc((100% - (var(--rows, 3) - 1) * 8px) / var(--rows, 3));
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  transform-style: preserve-3d;
+  border: 1px solid white;
+  flex-shrink: 0;
+}
+
+.card:hover {
+  scale: 1.01;
+}
+
+/* Hidden state - shows card back */
+.card.hidden {
+  background: url('/assets/images/icons/android-chrome-192x192.png'),
+    linear-gradient(
+      135deg,
+      var(--darkRed) 0%,
+      black 30%,
+      black 70%,
+      var(--darkRed) 100%
+    );
+  background-position: center;
+  background-size: 35% auto, cover;
+  background-clip: content-box;
+  background-repeat: no-repeat;
+}
+
+/* Flipped state - shows card front */
+.card.flipped {
+  border: 1px solid red;
+}
+
+/* Matched state - keep grid cell but hide content and disable interaction */
+.card.matched {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Animation for flipping */
+@keyframes flip {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes flipBack {
+  from {
+    transform: rotateY(180deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
+}
+
+.card.flipped {
+  animation: flip 0.6s ease-in-out forwards;
+}
+
+.card.return {
+  animation: flipBack 0.6s ease-in-out forwards;
+}
+
+/* Responsive adjustments for larger grids */
+@media (max-width: 768px) {
+  .cards-cnt {
+    width: min(95vw, 800px);
+    height: min(60vh, 500px);
+  }
+}
+
+@media (max-width: 480px) {
+  .cards-cnt {
+    width: 95vw;
+    height: 50vh;
+  }
+}
+
+.fullscreen-btn {
+  position: absolute;
+  top: -20px;
+  right: -80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 2px solid var(--darkRed);
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 0 8px var(--darkRed), inset 0 0 5px var(--darkRed);
+  transition: all 0.3s ease;
+  &:hover {
+    background: rgba(50, 0, 0, 0.4);
+    box-shadow: 0 0 12px var(--darkRed), inset 0 0 8px var(--darkRed);
+    scale: 1.1;
+  }
+}
+
+.fullscreen-btn svg {
+  width: 25px;
+  height: 25px;
+}
+
+.time {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  bottom: 20px;
+  left: -230px;
+  font-family: var(--Arien);
+  font-size: 22px;
+  color: var(--darkRed);
+  text-shadow: 2px 2px 4px var(--black);
+  padding: 5px 10px;
+  padding: 10px 20px;
+  border: 2px solid var(--darkRed);
+  border-radius: 30px;
+  background: rgba(50, 0, 0, 0.4);
+  box-shadow: 0 0 8px var(--darkRed), inset 0 0 5px var(--darkRed);
+}
+
+.score-board {
+  align-self: center;
+  width: 95vw;
+  max-width: 1000px;
+  border: white solid 2px;
+}
+
+.score-board {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  color: var(--white);
+  background-color: var(--black);
+  border: 1px solid var(--red);
+  border-radius: 30px;
+  box-shadow: 0 0 10px var(--box-shadow), 0 0 20px var(--box-shadow-light);
+  animation: slidetoTop 0.8s linear;
+  animation-delay: 0.1s;
+}
+@keyframes slidetoTop {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.board-top {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.moves-cnt,
+.misses-cnt,
+.pairs-cnt,
+.accuracy-cnt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+#text {
+  font-size: 20px;
+  color: var(--darkRed);
+  opacity: 0.8;
+  font-family: var(--Arien);
+  border-radius: 20px;
+  border: 2px solid var(--darkRed);
+  padding: 5px 10px;
+  border-top: none;
+}
+.moves-cnt span,
+.misses-cnt span,
+.pairs-cnt span,
+.accuracy-cnt span {
+  font-size: 30px;
+  color: var(--white);
+  font-family: var(--Irish);
+}
+
+#cancel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border: 2px solid var(--darkRed);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--darkRed);
+  gap: 10px;
+  width: 150px;
+  align-self: end;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--Arien);
+  font-size: 16px;
+  box-shadow: 0 0 8px var(--darkRed), inset 0 0 5px var(--darkRed);
+  &:hover {
+    background: rgba(50, 0, 0, 0.4);
+    box-shadow: 0 0 12px var(--darkRed), inset 0 0 8px var(--darkRed);
+    scale: 1.02;
+  }
+  &:active {
+    scale: 0.98;
+    box-shadow: 0 0 6px var(--darkRed), inset 0 0 4px var(--darkRed);
+  }
+}
