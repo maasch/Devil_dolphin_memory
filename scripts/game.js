@@ -40,6 +40,15 @@ try {
   console.warn('Error parsing lastScore from localStorage:', error);
   lastScore = {};
 }
+
+// Initialize bestScore as direct object
+let bestScore = JSON.parse(localStorage.getItem('bestScore')) || {
+  cards: 0,
+  time: 0,
+  moves: 0,
+  misses: 0,
+};
+
 // Memory Card Game Class
 class MemoryCardGame {
   // Class fields - static values that don't change
@@ -329,6 +338,40 @@ class MemoryCardGame {
       accuracy: this.accuracy,
       time: this.time,
     });
+
+    // Check if this is a new best score
+    let isNewBest = false;
+    
+    if(level.cardCount > bestScore.cards) {
+      // Higher card count = automatically better
+      isNewBest = true;
+    } else if(level.cardCount === bestScore.cards) {
+      // Same card count, check performance metrics
+      if(this.moves < bestScore.moves) {
+        // Fewer moves = better
+        isNewBest = true;
+      } else if(this.moves === bestScore.moves) {
+        if(this.misses < bestScore.misses) {
+          // Same moves, fewer misses = better
+          isNewBest = true;
+        } else if(this.misses === bestScore.misses) {
+          if(this.time < bestScore.time) {
+            // Same moves and misses, faster time = better
+            isNewBest = true;
+          }
+        }
+      }
+    }
+    
+    if(isNewBest) {
+      bestScore = {
+        cards: level.cardCount,
+        moves: this.moves,
+        misses: this.misses,
+        time: this.time,
+      };
+    }
+    this.saveToLocalStorage(bestScore, 'bestScore');
     this.saveToLocalStorage(levelsStats, 'levelsStats');
     this.saveToLocalStorage(lastScore, 'lastScore');
     this.showScoreView();

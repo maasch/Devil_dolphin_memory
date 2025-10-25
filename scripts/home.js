@@ -147,13 +147,38 @@ try {
 let totalMatchedPairs = 0;
 let totalMoves = 0;
 let totalMisses = 0;
+let redCrowns = 0;
+let goldCrowns = 0;
+let greenCrowns = 0;
 
 levelsStats.forEach((lvl) => {
   totalMatchedPairs += lvl.matchedPairs || 0;
   totalMoves += lvl.moves || 0;
   totalMisses += lvl.misses || 0;
+  if(lvl.roundPlayed > 1 || lvl.roundPlayed === 1){
+    greenCrowns ++;
+  }
+  if(lvl.roundPlayed > 3 || lvl.roundPlayed === 3){
+    goldCrowns ++;
+  }
+  if(lvl.roundPlayed === 6){
+    redCrowns ++;
+  }
 });
-
 // Calculate overall accuracy using the accumulated stats
 const overallAccuracy = totalMoves > 0 ? Math.floor((totalMatchedPairs / (totalMoves / 2)) * 100) : 0;
 document.querySelector('#overall-accuracy').textContent = `${overallAccuracy}%`;
+document.querySelector('#red-crowns').textContent = redCrowns;
+document.querySelector('#gold-crowns').textContent = goldCrowns;
+document.querySelector('#green-crowns').textContent = greenCrowns;
+
+let bestScore = JSON.parse(localStorage.getItem('bestScore')) || {
+  cards: 0,
+  time: 0,
+  moves: 0,
+  misses: 0,
+};
+document.querySelector('.cards-bs span').textContent = bestScore.cards;
+document.querySelector('.time-bs span').textContent = bestScore.time;
+document.querySelector('.moves-bs span').textContent = bestScore.moves;
+document.querySelector('.misses-bs span').textContent = bestScore.misses;
