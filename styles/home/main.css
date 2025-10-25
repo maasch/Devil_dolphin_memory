@@ -209,19 +209,26 @@ main {
 
 .accuracy {
   display: flex;
-  gap: 30px;
+  gap: 10px;
   align-items: center;
   justify-content: center;
+  text-align: center;
   padding: 10px;
   font-family: var(--Arien);
-  font-size: 30px;
+  font-size: 20px;
   letter-spacing: 2px;
   line-height: 1.6;
 }
 
-.accuracy span {
-  font-family: var(--Irish);
+#overall-accuracy {
   font-size: 35px;
+  font-family: var(--Irish);
+  border: 2px solid var(--red);
+  border-left: none;
+  border-right: none;
+  border-radius: 20px;
+  padding-block: 5px;
+  padding-inline: 10px;
 }
 
 .best-score,

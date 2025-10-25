@@ -129,3 +129,31 @@ function showScore(score) {
     history.replaceState({}, '', url);
   });
 }
+
+let levelsStats;
+try {
+  const storedLevelsData = localStorage.getItem('levelsStats');
+  levelsStats = storedLevelsData ? JSON.parse(storedLevelsData) : [];
+  // Ensure it's an array
+  if (!Array.isArray(levelsStats)) {
+    levelsStats = [];
+  }
+} catch (error) {
+  console.warn('Error parsing levelsStats from localStorage:', error);
+  levelsStats = [];
+}
+// Calculate overall statistics for accuracy
+// Now we can use the accumulated stats from levelsStats OR fall back to allMoves/allPairs
+let totalMatchedPairs = 0;
+let totalMoves = 0;
+let totalMisses = 0;
+
+levelsStats.forEach((lvl) => {
+  totalMatchedPairs += lvl.matchedPairs || 0;
+  totalMoves += lvl.moves || 0;
+  totalMisses += lvl.misses || 0;
+});
+
+// Calculate overall accuracy using the accumulated stats
+const overallAccuracy = totalMoves > 0 ? Math.floor((totalMatchedPairs / (totalMoves / 2)) * 100) : 0;
+document.querySelector('#overall-accuracy').textContent = `${overallAccuracy}%`;

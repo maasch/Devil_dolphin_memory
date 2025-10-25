@@ -8,6 +8,7 @@ function getLevelFromURL() {
 }
 
 const level = getLevelFromURL();
+
 // Initialize levelsStats as direct array
 let levelsStats;
 try {
@@ -28,7 +29,11 @@ try {
   const storedScoreData = localStorage.getItem('lastScore');
   lastScore = storedScoreData ? JSON.parse(storedScoreData) : {};
   // Ensure it's an object
-  if (typeof lastScore !== 'object' || lastScore === null || Array.isArray(lastScore)) {
+  if (
+    typeof lastScore !== 'object' ||
+    lastScore === null ||
+    Array.isArray(lastScore)
+  ) {
     lastScore = {};
   }
 } catch (error) {
@@ -87,7 +92,7 @@ class MemoryCardGame {
   }
 
   startTime() {
-    this.intervalId =  setInterval(() => {
+    this.intervalId = setInterval(() => {
       this.time++;
       this.scoreElement.time.textContent = formatTime(this.time) + 's';
     }, 1000);
@@ -270,32 +275,38 @@ class MemoryCardGame {
   // Game complete
   gameComplete() {
     clearInterval(this.intervalId);
-    
+
     // Check if this level already exists in levelsStats
-    const existingLevelIndex = levelsStats.findIndex(item => item.id === level.id);
-    
+    const existingLevelIndex = levelsStats.findIndex(
+      (item) => item.id === level.id
+    );
+
     let currentRoundPlayed;
-    
+
     if (existingLevelIndex !== -1) {
       // Level exists, increment roundPlayed (max 6)
       currentRoundPlayed = levelsStats[existingLevelIndex].roundPlayed;
       if (currentRoundPlayed < 6) {
         currentRoundPlayed++;
       }
-      
-      // Update the existing level with new game data
-      levelsStats[existingLevelIndex] = Object.assign(levelsStats[existingLevelIndex], {
-        roundPlayed: currentRoundPlayed,
-        matchedPairs: this.matchedPairs,
-        moves: this.moves,
-        misses: this.misses,
-        accuracy: this.accuracy,
-        time: this.time,
-      });
+
+      // ACCUMULATE stats instead of overwriting
+      const existingStats = levelsStats[existingLevelIndex];
+      levelsStats[existingLevelIndex] = Object.assign(
+        levelsStats[existingLevelIndex],
+        {
+          roundPlayed: currentRoundPlayed,
+          matchedPairs: existingStats.matchedPairs + this.matchedPairs, // ACCUMULATE
+          moves: existingStats.moves + this.moves, // ACCUMULATE
+          misses: existingStats.misses + this.misses, // ACCUMULATE
+          accuracy: this.accuracy, // Keep current game's accuracy
+          time: this.time, // Keep current game's time
+        }
+      );
     } else {
       // Level doesn't exist yet - first time completing this level
       currentRoundPlayed = 1;
-      
+
       // Create level stats with game completion data
       const levelStats = Object.assign({}, level, {
         roundPlayed: currentRoundPlayed,
@@ -305,10 +316,10 @@ class MemoryCardGame {
         accuracy: this.accuracy,
         time: this.time,
       });
-      
+
       levelsStats.push(levelStats);
     }
-    
+
     // Always update lastScore with current game results and correct roundPlayed
     lastScore = Object.assign({}, level, {
       roundPlayed: currentRoundPlayed,
@@ -318,7 +329,6 @@ class MemoryCardGame {
       accuracy: this.accuracy,
       time: this.time,
     });
-
     this.saveToLocalStorage(levelsStats, 'levelsStats');
     this.saveToLocalStorage(lastScore, 'lastScore');
     this.showScoreView();
@@ -331,9 +341,9 @@ class MemoryCardGame {
     }
   }
 
-  showScoreView(){
+  showScoreView() {
     setTimeout(() => {
-      window.location.replace('index.html?vp=score') ;
+      window.location.replace('index.html?vp=score');
     }, 500);
   }
 
