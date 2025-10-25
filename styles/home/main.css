@@ -102,7 +102,7 @@ main {
 .crown {
   height: 45px;
   border-radius: 22.5px;
-  opacity: 0.1;
+  opacity: 0.25;
 }
 
 .l1 {
@@ -115,7 +115,9 @@ main {
 .l3 {
   background-color: var(--red-crown-clr);
 }
-
+.showed {
+  opacity: 1;
+}
 .crowns {
   display: flex;
   align-items: center;
