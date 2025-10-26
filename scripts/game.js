@@ -1,6 +1,6 @@
 import { cardsImages as pics } from './data/cards_images.js';
 import { levels } from './data/levels.js';
-import { formatTime, shuffle } from './utils.js';
+import { formatTime, saveToLocalStorage, shuffle } from './utils.js';
 function getLevelFromURL() {
   const params = new URLSearchParams(window.location.search);
   const levelId = parseInt(params.get('lv')) || 1;
@@ -74,6 +74,10 @@ class MemoryCardGame {
     };
     this.accuracy = 0;
     this.time = 0;
+    this.previewDuration = Math.min(
+      6000,
+      1500 + levelConfig.gridSize.cols * levelConfig.gridSize.rows * 150
+    );
   }
 
   static create(levelConfig) {
@@ -84,7 +88,9 @@ class MemoryCardGame {
   // Initialize the game
   init() {
     this.restScore();
-    this.startTime();
+    setTimeout(() => {
+      this.startTime();
+    }, this.previewDuration);
     this.setupGrid();
     this.createCards();
     this.renderCards();
@@ -164,6 +170,10 @@ class MemoryCardGame {
       cardElement.dataset.image = card.image;
       this.gameContainer.appendChild(cardElement);
       card.element = cardElement;
+      this.flipCard(card);
+      setTimeout(() => {
+        this.hideCard(card);
+      }, this.previewDuration);
     });
   }
 
@@ -176,7 +186,14 @@ class MemoryCardGame {
     });
 
     this.scoreElement.cancel.addEventListener('click', () => {
-      this.showScoreView()();
+      cancelGame({
+        matchedPairs: this.matchedPairs,
+        moves: this.moves,
+        misses: this.misses,
+        accuracy: this.accuracy,
+        time: this.time,
+      });
+      this.showScoreView();
     });
   }
 
@@ -339,29 +356,29 @@ class MemoryCardGame {
 
     // Check if this is a new best score
     let isNewBest = false;
-    
-    if(level.cardCount > bestScore.cards) {
+
+    if (level.cardCount > bestScore.cards) {
       // Higher card count = automatically better
       isNewBest = true;
-    } else if(level.cardCount === bestScore.cards) {
+    } else if (level.cardCount === bestScore.cards) {
       // Same card count, check performance metrics
-      if(this.moves < bestScore.moves) {
+      if (this.moves < bestScore.moves) {
         // Fewer moves = better
         isNewBest = true;
-      } else if(this.moves === bestScore.moves) {
-        if(this.misses < bestScore.misses) {
+      } else if (this.moves === bestScore.moves) {
+        if (this.misses < bestScore.misses) {
           // Same moves, fewer misses = better
           isNewBest = true;
-        } else if(this.misses === bestScore.misses) {
-          if(this.time < bestScore.time) {
+        } else if (this.misses === bestScore.misses) {
+          if (this.time < bestScore.time) {
             // Same moves and misses, faster time = better
             isNewBest = true;
           }
         }
       }
     }
-    
-    if(isNewBest) {
+
+    if (isNewBest) {
       bestScore = {
         cards: level.cardCount,
         moves: this.moves,
@@ -369,22 +386,16 @@ class MemoryCardGame {
         time: this.time,
       };
     }
-    this.saveToLocalStorage(bestScore, 'bestScore');
-    this.saveToLocalStorage(levelsStats, 'levelsStats');
-    this.saveToLocalStorage(lastScore, 'lastScore');
+    saveToLocalStorage(bestScore, 'bestScore');
+    saveToLocalStorage(levelsStats, 'levelsStats');
+    saveToLocalStorage(lastScore, 'lastScore');
     this.showScoreView();
-  }
-  saveToLocalStorage(thiss, inn) {
-    try {
-      localStorage.setItem(inn, JSON.stringify(thiss));
-    } catch (error) {
-      console.error('Error saving to localStorage:', error);
-    }
   }
 
   showScoreView() {
     setTimeout(() => {
-      window.location.replace('index.html?vp=score');
+      // Navigate to home page with score parameter to trigger overlay
+      window.location.href = 'index.html?vp=score';
     }, 500);
   }
 
@@ -408,7 +419,7 @@ const fullscreenBtn = document.querySelector('.fullscreen-btn');
 
 // Initialize the game when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
-  MemoryCardGame.create(level);
+  const gameInstance = MemoryCardGame.create(level);
   const cardsContainer = document.querySelector('.cards-cnt');
   const timer = document.querySelector('.time');
 
@@ -430,6 +441,29 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   updateButton(); // Set initial button state
+
+  // Handle browser back button with popstate
+  history.pushState(null, null, window.location.href);
+
+  window.addEventListener('popstate', (event) => {
+    // Only ask for confirmation if the game has started
+    if (gameInstance && gameInstance.moves > 0) {
+      // save the current game state and navigate to home with score
+      cancelGame({
+        matchedPairs: gameInstance.matchedPairs,
+        moves: gameInstance.moves,
+        misses: gameInstance.misses,
+        accuracy: gameInstance.accuracy,
+        time: gameInstance.time,
+      });
+
+      // Navigate to home page with score parameter
+      window.location.href = 'index.html?vp=score';
+    } else {
+      // Game hasn't started - allow navigation without confirmation
+      window.location.href = 'index.html';
+    }
+  });
 });
 
 function toggleFullscreen() {
@@ -498,6 +532,39 @@ function updateButton() {
   }
 }
 
+// When the user cancel the game
+function cancelGame(score) {
+  const existingLevelIndex = levelsStats.findIndex(
+    (item) => item.id === level.id
+  );
+
+  let currentRoundPlayed;
+
+  if (existingLevelIndex !== -1) {
+    // Level exists, increment roundPlayed (max 6)
+    currentRoundPlayed = levelsStats[existingLevelIndex].roundPlayed;
+    lastScore = Object.assign({}, level, {
+      roundPlayed: currentRoundPlayed,
+      matchedPairs: score.matchedPairs,
+      moves: score.moves,
+      misses: score.misses,
+      accuracy: score.accuracy,
+      time: score.time,
+    });
+  } else {
+    currentRoundPlayed = 0;
+    lastScore = Object.assign({}, level, {
+      roundPlayed: currentRoundPlayed,
+      matchedPairs: score.matchedPairs,
+      moves: score.moves,
+      misses: score.misses,
+      accuracy: score.accuracy,
+      time: score.time,
+    });
+  }
+
+  saveToLocalStorage(lastScore, 'lastScore');
+}
 // Add event listeners
 fullscreenBtn.addEventListener('click', toggleFullscreen);
 document.addEventListener('fullscreenchange', updateButton);

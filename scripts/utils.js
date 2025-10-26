@@ -18,41 +18,53 @@ export function shuffle(array) {
   return shuffled;
 }
 
-//You win sounds play 
-export function youWin(){
+//You win sounds play
+export function youWin() {
   const youWinSound = new Audio('/assets/sounds/You win! Demonic Voice.mp3');
-  const playBackSound = new Audio('/assets/sounds/Scary Violin Sound Effect.mp3')
-  
+  const playBackSound = new Audio(
+    '/assets/sounds/Scary Violin Sound Effect.mp3'
+  );
+
   youWinSound.play().catch(() => {});
   playBackSound.play().catch(() => {});
   makeItRain();
 }
 
+//confetti animation
 function makeItRain() {
-var end = Date.now() + (2 * 1000);
+  var end = Date.now() + 2 * 1000;
 
-// go Buckeyes!
-var colors = ['#8b0000', '#ffffff', '#000000'];
+  // go Buckeyes!
+  var colors = ['#8b0000', '#ffffff', '#000000'];
 
-function frame() {
-  confetti({
-    particleCount: 3,
-    angle: 0,
-    spread: 150,
-    origin: { x: 0  , y :0},
-    colors: colors
-  });
-  confetti({
-    particleCount: 3,
-    angle: 180,
-    spread: 150,
-    origin: { x: 0.8  ,y:0},
-    colors: colors
-  });
+  function frame() {
+    confetti({
+      particleCount: 3,
+      angle: 0,
+      spread: 150,
+      origin: { x: 0, y: 0 },
+      colors: colors,
+    });
+    confetti({
+      particleCount: 3,
+      angle: 180,
+      spread: 150,
+      origin: { x: 0.8, y: 0 },
+      colors: colors,
+    });
 
-  if (Date.now() < end) {
-    requestAnimationFrame(frame);
+    if (Date.now() < end) {
+      requestAnimationFrame(frame);
+    }
   }
-};
   frame();
+}
+
+// save to loga  save to LocalStorage
+export function saveToLocalStorage(thiss, inn) {
+  try {
+    localStorage.setItem(inn, JSON.stringify(thiss));
+  } catch (error) {
+    console.error('Error saving to localStorage:', error);
+  }
 }

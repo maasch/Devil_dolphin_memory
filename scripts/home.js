@@ -1,5 +1,5 @@
 import { levels } from './data/levels.js';
-import { formatTime , youWin} from './utils.js';
+import { formatTime, youWin } from './utils.js';
 
 let levelsStats;
 try {
@@ -36,7 +36,7 @@ levels.forEach((level, index) => {
           <div class="crowns">
             <div class="crowns-cnt">
               <img class="crown l3 ${
-                levelStats ? (levelStats.roundPlayed === 6 ? 'showed' : '') : ''
+                levelStats ? (levelStats.roundPlayed >= 6 ? 'showed' : '') : ''
               }" src="assets/images/crowns/red-3.png" alt="Red" />
 
 
@@ -73,13 +73,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchParams = new URLSearchParams(window.location.search);
   if (searchParams.get('vp') === 'score') {
     const score = JSON.parse(localStorage.getItem('lastScore'));
-    score;
     if (score) {
       showScore(score);
     }
   }
 });
-
 
 function showScore(score) {
   let crownWin = '';
@@ -87,9 +85,13 @@ function showScore(score) {
   let nextCrown;
   const main = document.querySelector('main');
   const overlay = document.createElement('div');
+  overlay.classList.add('overlay-score');
   if (score.roundPlayed === 6) {
     crownWin = 'Red';
     nextCrown = '';
+  } else if (score.roundPlayed === 0) {
+    crownWin = '';
+    nextCrown = 'Green';
   } else if (score.roundPlayed >= 3) {
     crownWin = 'Gold';
     nextCrown = 'Red';
@@ -99,12 +101,9 @@ function showScore(score) {
   } else {
     crownWin = '';
   }
-
-  if(score.roundPlayed === 1 || score.roundPlayed === 3 || score.roundPlayed === 6 ){
-    youWin()
-  }
-
-  if (score.roundPlayed === 1) {
+  if (score.roundPlayed === 0) {
+    stillToGet = 'one';
+  } else if (score.roundPlayed === 1) {
     stillToGet = 'two';
   } else if (score.roundPlayed === 2) {
     stillToGet = 'one';
@@ -115,10 +114,109 @@ function showScore(score) {
   } else if (score.roundPlayed === 5) {
     stillToGet = 'one';
   } else {
-    stillToGet = 'zero';
+    stillToGet = '';
   }
 
-  overlay.classList.add('overlay-score');
+  if (score.cardCount / 2 === score.matchedPairs) {
+    if (
+      score.roundPlayed === 1 ||
+      score.roundPlayed === 3 ||
+      score.roundPlayed === 6
+    ) {
+      youWin();
+    }
+  } else {
+    overlay.innerHTML = `
+    <div class="score-overlay">
+        <div class="top-overlay">
+          <svg
+            class="done-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="2em"
+            height="2em"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="#8b0000"
+              stroke="#8b0000"
+              strokeLinecap="round"
+              strokeWidth="{2}"
+              d="M19.548 7.267a2 2 0 1 0-3.096-2.533L8.666 14.25L6.2 12.4a2 2 0 0 0-2.4 3.2l3.233 2.425a3 3 0 0 0 4.122-.5z"
+            ></path>
+          </svg>
+          <div class="level-info">
+            <div class="level">LEVEL <span>${score.id}</span></div>
+
+            <div class="info-scr">
+                      <span>${score.cardCount}</span> CARDS - ${
+      score.mode
+    } (<span>${score.pairs}</span>pairs)
+            </div>
+          </div>
+          <button id="close-score" >X</button>
+        </div>
+
+
+         <div class="stats-content">
+          <div class="say">You didn't finish!</div>
+
+
+          <div class="cnmt">
+          ${
+            score.roundPlayed >= 6
+              ? 'But you already finished this level. Try next one!'
+              : `Complete the level ${score.id}  ${stillToGet} more time${
+                  stillToGet === 'one' ? '' : 's'
+                } and get a ${nextCrown} crown.`
+          }
+          </div>
+        </div>
+
+
+
+        <a href="game.html?lv=${
+          score.roundPlayed >= 6 ? score.id + 1 : score.id
+        }" class="bottom-overlay">
+        Go again
+         <svg
+            class="goAgain"
+            xmlns="http://www.w3.org/2000/svg"
+            width="1em"
+            height="1em"
+            viewBox="0 0 16 16"
+          >
+            <path
+              fill="#8b0000"
+              d="M14.222 6.687a1.5 1.5 0 0 1 0 2.629l-10 5.499A1.5 1.5 0 0 1 2 13.5V2.502a1.5 1.5 0 0 1 2.223-1.314z"
+            ></path>
+          </svg>
+        </a>
+      </div>
+    `;
+
+    main.appendChild(overlay);
+    overlay.querySelector('#close-score').addEventListener('click', () => {
+      main.removeChild(overlay);
+      // Optional: clean the flag in URL
+      const url = new URL(window.location.href);
+      url.searchParams.delete('vp');
+      history.replaceState({}, '', url);
+    });
+
+    const goAgainBtn = document.querySelector('.bottom-overlay');
+
+    setTimeout(() => {
+      document.querySelector('.score-overlay').classList.add('moving-overlay');
+      setTimeout(() => {
+        goAgainBtn.style.cssText = 'display: flex ';
+        document.querySelector('.goAgain').style.cssText = `
+          animation-delay: 2s ;
+          `;
+      }, 2500);
+    }, 1000);
+    return;
+  }
+
   overlay.innerHTML = `
       <div class="score-overlay">
         <div class="top-overlay">
@@ -186,14 +284,23 @@ function showScore(score) {
           </div>
 
           <div class="cnmt">
-           ${crownWin} crown! ${
-    stillToGet === 'zero'
-      ? `<br>Congratulations you just complete the level ${score.id}`       : `Complete the level ${score.id} ${stillToGet} more times <br>and get a ${nextCrown} crown.`
-  }
+          ${
+            score.roundPlayed > 6
+              ? 'You already finished this level. Try next one!'
+              : ` ${crownWin} crown! ${
+                  score.roundPlayed === 6
+                    ? `<br>Congratulations you just complete the level ${score.id}<br> Move to the next level!`
+                    : `Complete the level ${score.id} ${stillToGet} more time${
+                        stillToGet === 'one' ? '' : 's'
+                      } <br>and get a ${nextCrown} crown.`
+                }`
+          }
           </div>
         </div>
 
-        <a href="game.html?lv=${score.id}" class="bottom-overlay">
+        <a href="game.html?lv=${
+          score.roundPlayed >= 6 ? score.id + 1 : score.id
+        }" class="bottom-overlay">
         Go again
          <svg
             class="goAgain"
@@ -224,18 +331,13 @@ function showScore(score) {
 
   setTimeout(() => {
     document.querySelector('.score-overlay').classList.add('moving-overlay');
-    setTimeout(()=>{
+    setTimeout(() => {
       goAgainBtn.style.cssText = 'display: flex ';
       document.querySelector('.goAgain').style.cssText = `
         animation-delay: 2s ;
-        `
-    },2500)
+        `;
+    }, 2500);
   }, 1000);
-
-
-
-  
-
 }
 // Calculate overall statistics for accuracy
 // Now we can use the accumulated stats from levelsStats OR fall back to allMoves/allPairs
@@ -256,7 +358,7 @@ levelsStats.forEach((lvl) => {
   if (lvl.roundPlayed > 3 || lvl.roundPlayed === 3) {
     goldCrowns++;
   }
-  if (lvl.roundPlayed === 6) {
+  if (lvl.roundPlayed >= 6) {
     redCrowns++;
   }
 });
@@ -275,6 +377,8 @@ let bestScore = JSON.parse(localStorage.getItem('bestScore')) || {
   misses: 0,
 };
 document.querySelector('.cards-bs span').textContent = bestScore.cards;
-document.querySelector('.time-bs span').textContent = formatTime(bestScore.time);
+document.querySelector('.time-bs span').textContent = formatTime(
+  bestScore.time
+);
 document.querySelector('.moves-bs span').textContent = bestScore.moves;
 document.querySelector('.misses-bs span').textContent = bestScore.misses;
