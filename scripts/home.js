@@ -1,5 +1,5 @@
 import { levels } from './data/levels.js';
-import { formatTime } from './utils.js';
+import { formatTime , youWin} from './utils.js';
 
 let levelsStats;
 try {
@@ -80,9 +80,44 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+
 function showScore(score) {
+  let crownWin = '';
+  let stillToGet;
+  let nextCrown;
   const main = document.querySelector('main');
   const overlay = document.createElement('div');
+  if (score.roundPlayed === 6) {
+    crownWin = 'Red';
+    nextCrown = '';
+  } else if (score.roundPlayed >= 3) {
+    crownWin = 'Gold';
+    nextCrown = 'Red';
+  } else if (score.roundPlayed >= 1) {
+    crownWin = 'Green';
+    nextCrown = 'Gold';
+  } else {
+    crownWin = '';
+  }
+
+  if(score.roundPlayed === 1 || score.roundPlayed === 3 || score.roundPlayed === 6 ){
+    youWin()
+  }
+
+  if (score.roundPlayed === 1) {
+    stillToGet = 'two';
+  } else if (score.roundPlayed === 2) {
+    stillToGet = 'one';
+  } else if (score.roundPlayed === 3) {
+    stillToGet = 'three';
+  } else if (score.roundPlayed === 4) {
+    stillToGet = 'two';
+  } else if (score.roundPlayed === 5) {
+    stillToGet = 'one';
+  } else {
+    stillToGet = 'zero';
+  }
+
   overlay.classList.add('overlay-score');
   overlay.innerHTML = `
       <div class="score-overlay">
@@ -115,39 +150,68 @@ function showScore(score) {
         </div>
 
         <div class="stats-content">
-          <div class="say">JUST LIKE THAT U LITTLE BASTARD</div>
+          <div class="say">JUST LIKE THAT U LITTLE <br> BASTARD</div>
 
           <div class="score-stats">
-            All card pairs were found with ${score.misses} misses in ${
-    score.moves
-  } moves and ${score.accuracy}%
-            accuracy! in ${formatTime(score.time) + 's'}
+            <div>All pairs found in ${formatTime(score.time) + 's'} ⏱</div>
+
+            <div class="stats-mma" >
+              <div>Misses: ${
+                score.misses
+              } <svg xmlns="http://www.w3.org/2000/svg" width="1.6em" height="1.6em" viewBox="0 0 28 28"><path fill="#8b0000" d="M3.098 11.348a3.75 3.75 0 0 0 0 5.303l8.25 8.25a3.75 3.75 0 0 0 5.303 0l8.25-8.25a3.75 3.75 0 0 0 0-5.303l-8.25-8.25a3.75 3.75 0 0 0-5.303 0zm1.061 4.243a2.25 2.25 0 0 1 0-3.182l8.25-8.25a2.25 2.25 0 0 1 3.182 0l8.25 8.25a2.25 2.25 0 0 1 0 3.182l-8.25 8.25a2.25 2.25 0 0 1-3.182 0zM10.78 9.72a.75.75 0 1 0-1.06 1.06L12.94 14l-3.22 3.22a.75.75 0 1 0 1.06 1.06L14 15.06l3.22 3.22a.75.75 0 1 0 1.06-1.06L15.06 14l3.22-3.22a.75.75 0 1 0-1.06-1.06L14 12.94z"></path></svg></div>
+              <div>-&#160;Moves: ${
+                score.moves
+              } <svg xmlns="http://www.w3.org/2000/svg" width="1.3em" height="1.3em" viewBox="0 0 32 32"><path fill="#01305b" d="M30.47 13.71h-1.52v-1.52h-1.52v-1.52H25.9v4.57h-6.09v1.52h6.09v4.57h1.53v-1.52h1.52v-1.52h1.52v-1.53H32v-1.52h-1.53zM16.76 25.9v-6.09h-1.52v6.09h-4.58v1.53h1.53v1.52h1.52v1.53h1.53V32h1.52v-1.52h1.52v-1.53h1.53v-1.52h1.52V25.9zM15.24 0v1.52h-1.53v1.53h-1.52v1.52h-1.53V6.1h4.58v6.09h1.52V6.1h4.57V4.57h-1.52V3.05h-1.53V1.52h-1.52V0zM4.57 10.67v1.52H3.05v1.52H1.52v1.53H0v1.52h1.52v1.53h1.53v1.52h1.52v1.52h1.52v-4.57h6.1v-1.52h-6.1v-4.57z"></path></svg></div>
+              <div>-&#160;Accuracy: ${
+                score.accuracy
+              }% <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 16 16"><path fill="#1ce172" d="M4.358.877a8 8 0 0 1 4.47-.834a.75.75 0 0 1-.155 1.492a6.5 6.5 0 0 0-3.632.678l-.222.118A6.5 6.5 0 0 0 2.244 4.98l-.112.225a6.5 6.5 0 0 0 1.272 7.392l.18.174a6.5 6.5 0 0 0 3.314 1.636l.248.037a6.5 6.5 0 0 0 3.65-.576l.224-.112a6.5 6.5 0 0 0 3.445-6.43l.746-.077l.746-.078a8 8 0 0 1-4.24 7.913l-.276.138a8 8 0 0 1-4.492.709l-.306-.047a8 8 0 0 1-4.077-2.012l-.222-.214A8 8 0 0 1 .777 4.56l.139-.276a8 8 0 0 1 3.17-3.26zM12.22.22a.75.75 0 0 1 1.28.53V2.5h1.75l.112.01a.75.75 0 0 1 .491 1.186l-.073.085l-3 3a.75.75 0 0 1-.53.22h-.38a4 4 0 0 1 .11 1.404l-.044.305a4 4 0 0 1-2.982 3.175l-.303.062a4 4 0 0 1-2.111-.223l-.283-.123a4 4 0 0 1-1.597-1.4l-.16-.264a4 4 0 0 1-.477-2.371l.046-.306a4 4 0 0 1 .933-1.907l.213-.224a4 4 0 0 1 1.861-1.02l.076-.015a.75.75 0 0 1 .27 1.474l-.185.051a2.5 2.5 0 0 0-.978.587l-.133.139c-.3.338-.5.751-.583 1.192l-.029.192a2.5 2.5 0 0 0 .298 1.482l.1.165a2.5 2.5 0 0 0 .998.874l.177.078a2.5 2.5 0 0 0 1.32.14l.189-.04a2.5 2.5 0 0 0 1.864-1.984l.027-.19A2.5 2.5 0 0 0 10.29 7h-.23L8.53 8.53a.75.75 0 1 1-1.06-1.06L9 5.94V3.75c0-.199.079-.39.22-.53zm2.913 6.283a.75.75 0 0 1 .824.668l-1.492.155a.75.75 0 0 1 .668-.823M10.5 4.061V5.5h1.44l1.5-1.5H12V2.56z"></path></svg></div>
+            </div>
           </div>
 
           <div class="crowns-get">
-            <img src="assets/images/crowns/red-3.png" alt="RED CROWN" />
-            <img src="assets/images/crowns/gold-2.png" alt="GOLD CROWN" />
-            <img
-              id="crown-gain"
-              src="assets/images/crowns/green-1.png"
-              alt="GREEN CROWN"
-            />
+            <img class=" crw l3 ${
+              score.roundPlayed ? (score.roundPlayed >= 6 ? 'showed ' : '') : ''
+            }${score.roundPlayed === 6 ? 'crown-gained' : ''}
+            " src="assets/images/crowns/red-3.png" alt="RED CROWN" />
+
+            <img class=" crw l2 ${
+              score.roundPlayed ? (score.roundPlayed >= 3 ? 'showed ' : '') : ''
+            }${score.roundPlayed === 3 ? 'crown-gained' : ''}
+            " src="assets/images/crowns/gold-2.png" alt="GOLD CROWN" />
+
+            <img class=" crw l1  ${
+              score.roundPlayed ? (score.roundPlayed >= 1 ? 'showed ' : '') : ''
+            }${score.roundPlayed === 1 ? 'crown-gained' : ''}
+            " src="assets/images/crowns/green-1.png"alt="GREEN CROWN" />
           </div>
 
           <div class="cnmt">
-            Green crown! Complete the level ${
-              score.id
-            } tow more times and get a Gold
-            crown.
+           ${crownWin} crown! ${
+    stillToGet === 'zero'
+      ? `<br>Congratulations you just complete the level ${score.id}`       : `Complete the level ${score.id} ${stillToGet} more times <br>and get a ${nextCrown} crown.`
+  }
           </div>
         </div>
 
-        <a href="game.html?lv=${score.id}" class="bottom-overlay">Go again</a>
+        <a href="game.html?lv=${score.id}" class="bottom-overlay">
+        Go again
+         <svg
+            class="goAgain"
+            xmlns="http://www.w3.org/2000/svg"
+            width="1em"
+            height="1em"
+            viewBox="0 0 16 16"
+          >
+            <path
+              fill="#8b0000"
+              d="M14.222 6.687a1.5 1.5 0 0 1 0 2.629l-10 5.499A1.5 1.5 0 0 1 2 13.5V2.502a1.5 1.5 0 0 1 2.223-1.314z"
+            ></path>
+          </svg>
+        </a>
       </div>
   `;
 
   main.appendChild(overlay);
-
   overlay.querySelector('#close-score').addEventListener('click', () => {
     main.removeChild(overlay);
     // Optional: clean the flag in URL
@@ -155,6 +219,23 @@ function showScore(score) {
     url.searchParams.delete('vp');
     history.replaceState({}, '', url);
   });
+
+  const goAgainBtn = document.querySelector('.bottom-overlay');
+
+  setTimeout(() => {
+    document.querySelector('.score-overlay').classList.add('moving-overlay');
+    setTimeout(()=>{
+      goAgainBtn.style.cssText = 'display: flex ';
+      document.querySelector('.goAgain').style.cssText = `
+        animation-delay: 2s ;
+        `
+    },2500)
+  }, 1000);
+
+
+
+  
+
 }
 // Calculate overall statistics for accuracy
 // Now we can use the accumulated stats from levelsStats OR fall back to allMoves/allPairs
@@ -194,6 +275,6 @@ let bestScore = JSON.parse(localStorage.getItem('bestScore')) || {
   misses: 0,
 };
 document.querySelector('.cards-bs span').textContent = bestScore.cards;
-document.querySelector('.time-bs span').textContent = bestScore.time;
+document.querySelector('.time-bs span').textContent = formatTime(bestScore.time);
 document.querySelector('.moves-bs span').textContent = bestScore.moves;
 document.querySelector('.misses-bs span').textContent = bestScore.misses;

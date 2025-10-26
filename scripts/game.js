@@ -295,9 +295,7 @@ class MemoryCardGame {
     if (existingLevelIndex !== -1) {
       // Level exists, increment roundPlayed (max 6)
       currentRoundPlayed = levelsStats[existingLevelIndex].roundPlayed;
-      if (currentRoundPlayed < 6) {
-        currentRoundPlayed++;
-      }
+      currentRoundPlayed++;
 
       // ACCUMULATE stats instead of overwriting
       const existingStats = levelsStats[existingLevelIndex];
