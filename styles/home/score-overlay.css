@@ -76,18 +76,16 @@ header {
 .crowns-get {
   display: flex;
   align-items: center;
-  gap: 5px;
-  background: rgba(255, 255, 255, 0.5);
+  gap: 10px;
   border-radius: 35px;
 }
-
 
 .bottom-overlay {
   display: none;
   align-items: center;
   justify-content: center;
   align-self: center;
-  gap:5px;
+  gap: 5px;
   width: 50%;
   font-family: var(--Arien);
   font-size: 24px;
@@ -147,7 +145,7 @@ header {
 }
 
 @keyframes pop {
-  from{
+  from {
     opacity: 0;
     scale: 0;
   }
@@ -171,25 +169,23 @@ header {
 }
 
 @keyframes toRight {
-  0%{
+  0% {
     transform: translateX(-2px);
   }
 
-  50%{
+  50% {
     transform: translateX(3px);
   }
-  100%{
+  100% {
     transform: translateX(-2px);
   }
-  
 }
-
 
 .moving-overlay {
   animation: bigSmall 2s linear forwards;
   transition: all 0.3s ease-in-out;
 }
-.goAgain{
+.goAgain {
   animation: toRight 1s linear infinite;
 }
 .crw {
@@ -208,31 +204,29 @@ header {
   background-color: var(--red-crown-clr);
 }
 
-.showed{
+.showed {
   opacity: 1;
 }
 
-
 @keyframes moveUpDown {
-  0%{
+  0% {
     scale: 1;
     transform: translateY(0px);
   }
-  50%{
+  50% {
     scale: 1.1;
     transform: translateY(-8px);
   }
-  
-  100%{
+
+  100% {
     scale: 1;
     transform: translateY(0px);
   }
-  
 }
 
-.crown-gained { 
+.crown-gained {
   scale: 1.1;
-  animation: moveUpDown linear 1s 6 ;
+  animation: moveUpDown linear 1s 6;
 }
 
 .score-stats {

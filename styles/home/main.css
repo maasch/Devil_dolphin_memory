@@ -94,8 +94,7 @@ main {
 .crowns-cnt {
   display: flex;
   align-items: center;
-  gap: 5px;
-  background: rgb(60, 60, 60);
+  gap: 10px;
   border-radius: 22.5px;
 }
 
@@ -107,13 +106,25 @@ main {
 
 .l1 {
   background-color: var(--green-crown-clr);
+  box-shadow: 0 0 10px var(--green-crown-clr),
+    0 0 20px var(--green-crown-clr-lighter);
+  box-shadow: 0 0 10px var(--green-crown-clr),
+    inset 0 0 20px var(--green-crown-clr-lighter);
 }
 .l2 {
   background-color: var(--gold-crown-clr);
+  box-shadow: 0 0 10px var(--gold-crown-clr),
+    0 0 20px var(--gold-crown-clr-lighter);
+  box-shadow: 0 0 10px var(--gold-crown-clr),
+    inset 0 0 20px var(--gold-crown-clr-lighter);
 }
 
 .l3 {
   background-color: var(--red-crown-clr);
+  box-shadow: 0 0 10px var(--red-crown-clr),
+    0 0 20px var(--red-crown-clr-lighter);
+  box-shadow: 0 0 10px var(--red-crown-clr),
+    inset 0 0 20px var(--red-crown-clr-lighter);
 }
 .showed {
   opacity: 1;
