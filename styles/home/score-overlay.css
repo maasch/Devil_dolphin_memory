@@ -33,7 +33,8 @@ header {
   border-bottom-right-radius: 0;
 }
 
-.done-icon {
+.done-icon,
+.err-icon {
   width: 3rem;
   height: 3rem;
   background: white;
@@ -261,4 +262,19 @@ header {
   font-family: var(--Arien);
   text-align: center;
   letter-spacing: 1.2px;
+}
+
+#misses-pic {
+  width: 1.6em;
+  height: 1.6em;
+}
+
+#moves-pic {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+#acc-pic {
+  width: 1.2em;
+  height: 1.2em;
 }

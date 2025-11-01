@@ -141,6 +141,10 @@ main {
   align-items: center;
   gap: 10px;
 }
+.start {
+  width: 2.875em;
+  height: 2.875em;
+}
 
 .categ {
   text-align: center;
@@ -340,13 +344,4 @@ main {
   height: 28px;
   line-height: 28px;
   border-radius: 14px;
-}
-
-@media (max-width: 1144px) {
-  .asidebar {
-    display: none;
-  }
-  main {
-    margin-inline: 10px;
-  }
 }

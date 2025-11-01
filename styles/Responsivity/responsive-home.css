@@ -1,0 +1,260 @@
+@media (max-width: 1090px) {
+  main {
+    flex-direction: column-reverse;
+  }
+  .asidebar {
+    align-items: start;
+    justify-content: center;
+    flex-direction: row;
+    margin-left: 0px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  .other-games {
+    display: none;
+  }
+  .best-score {
+    width: 35%;
+  }
+  .stats {
+    width: 65%;
+  }
+  .bs-cnt {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-block-start: 15px;
+    padding-block-end: 15px;
+  }
+  .achievement {
+    justify-content: center;
+    padding: 5px;
+  }
+
+  .titleAside {
+    font-size: 25px;
+    padding-block-end: 5px;
+  }
+  .categ {
+    padding-block-start: 15px;
+  }
+  .bs-item {
+    font-size: 16px;
+  }
+  .bs-item span {
+    font-size: 20px;
+  }
+}
+@media (max-width: 710px) {
+  main {
+    margin: 20px;
+  }
+}
+@media (max-width: 660px) {
+  main {
+    margin: 0;
+  }
+}
+
+@media (max-width: 596px) {
+  .asidebar {
+    flex-direction: column;
+  }
+  .best-score {
+    width: 100%;
+  }
+  .stats {
+    width: 100%;
+  }
+  .bs-cnt {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    padding-block-start: 5px;
+    padding-block-end: 5px;
+  }
+
+  .title {
+    font-size: 16px;
+  }
+
+  .title span {
+    font-size: 18px;
+  }
+
+  .pairs {
+    font-size: 12px;
+  }
+
+  .crowns-cnt {
+    gap: 2.5px;
+    border-radius: 12.5px;
+  }
+
+  .crown {
+    height: 25px;
+    border-radius: 12.5px;
+    opacity: 0.25;
+  }
+
+  .showed {
+    opacity: 1;
+  }
+
+  .start {
+    width: 1.875em;
+    height: 1.875em;
+  }
+
+  .l1 {
+    background-color: var(--green-crown-clr);
+    box-shadow: 0 0 5px var(--green-crown-clr),
+      0 0 10px var(--green-crown-clr-lighter);
+    box-shadow: 0 0 5px var(--green-crown-clr),
+      inset 0 0 10px var(--green-crown-clr-lighter);
+  }
+  .l2 {
+    background-color: var(--gold-crown-clr);
+    box-shadow: 0 0 5px var(--gold-crown-clr),
+      0 0 10px var(--gold-crown-clr-lighter);
+    box-shadow: 0 0 5px var(--gold-crown-clr),
+      inset 0 0 10px var(--gold-crown-clr-lighter);
+  }
+
+  .l3 {
+    background-color: var(--red-crown-clr);
+    box-shadow: 0 0 5px var(--red-crown-clr),
+      0 0 10px var(--red-crown-clr-lighter);
+    box-shadow: 0 0 5px var(--red-crown-clr),
+      inset 0 0 10px var(--red-crown-clr-lighter);
+  }
+
+  .categ {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 426px) {
+  .categ {
+    font-size: 20px;
+  }
+
+  .title {
+    font-size: 14px;
+  }
+
+  .title span {
+    font-size: 16px;
+  }
+
+  .pairs {
+    font-size: 10px;
+  }
+
+  .start {
+    width: '0.875em';
+    height: '0.875em';
+  }
+
+  .info,
+  .levNstr-cnt {
+    gap: 8px;
+  }
+  .num {
+    font-size: 1.5rem;
+    min-width: 30px;
+    height: 30px;
+    line-height: 30px;
+    border-radius: 15px;
+  }
+
+  .game {
+    padding: 8px;
+    padding-inline: 10px;
+    border-radius: 15px;
+    box-shadow: 0 0 5px var(--box-shadow), 0 0 10px var(--box-shadow-light);
+
+    &:hover {
+      box-shadow: 0 0 5px var(--red), 0 0 10px var(--box-shadow-light);
+      box-shadow: 0 0 5px var(--red), inset 0 0 10px var(--box-shadow-light);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      box-shadow: 0 0 5px var(--box-shadow), 0 0 10px var(--box-shadow-light);
+      box-shadow: 0 0 5px var(--box-shadow),
+        inset 0 0 10px var(--box-shadow-light);
+      transform: translateY(0px);
+    }
+  }
+
+  .crowns-cnt {
+    gap: 2.5px;
+    border-radius: 12.5px;
+  }
+
+  .crown {
+    height: 25px;
+    border-radius: 12.5px;
+    opacity: 0.25;
+  }
+
+  .showed {
+    opacity: 1;
+  }
+
+  .start {
+    width: 1.875em;
+    height: 1.875em;
+  }
+
+  .crown-acv span {
+    font-size: 20px;
+    border: 2px solid red;
+    border-top: none;
+  }
+
+  .accuracy {
+    display: flex;
+    gap: 7px;
+    padding: 7px;
+    font-size: 16px;
+    letter-spacing: 1.6px;
+    line-height: 1.2;
+  }
+
+  #overall-accuracy {
+    font-size: 30px;
+    font-family: var(--Irish);
+    border: 1px solid var(--red);
+    border-left: none;
+    border-right: none;
+  }
+
+  .crownImg {
+    height: 70px;
+    border-radius: 35px;
+  }
+  .titleAside {
+    font-size: 20px;
+  }
+
+  .bs-item {
+    font-size: 14px;
+  }
+  .bs-item span {
+    font-size: 16px;
+  }
+
+  .bs-cnt {
+    gap: 10px;
+    padding-block-start: 10px;
+    padding-block-end: 10px;
+  }
+
+  .best-score,
+  .stats {
+    box-shadow: 0 0 5px var(--box-shadow), 0 0 10px var(--box-shadow-light);
+  }
+}

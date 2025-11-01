@@ -15,7 +15,7 @@ header {
 }
 
 .logo {
-  width: 220px;
+  width: 180px;
 }
 
 .log-in-btn {
@@ -48,6 +48,11 @@ header {
       inset 0 0 20px var(--box-shadow-light);
     transform: translateY(0px);
   }
+}
+
+.log-in-btn svg {
+  width: 1.7em;
+  height: 1.7em;
 }
 
 @keyframes glowing {

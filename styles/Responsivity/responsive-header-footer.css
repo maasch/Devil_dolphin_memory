@@ -1,0 +1,98 @@
+@media (max-width: 1025px) {
+  header {
+    box-shadow: 0 0 5px var(--box-shadow), 0 0 10px var(--box-shadow-light);
+  }
+  .rights {
+    font-size: 16px;
+  }
+  .social-media a svg {
+    width: 2rem;
+    height: 2rem;
+  }
+  .social-media {
+    margin-block-start: 30px;
+    margin-block-end: 15px;
+  }
+}
+@media (max-width: 769px) {
+  .rights {
+    font-size: 12px;
+  }
+  .social-media a svg {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+  .social-media {
+    margin-block-start: 20px;
+    margin-block-end: 10px;
+  }
+}
+@media (max-width: 660px) {
+}
+
+@media (max-width: 596px) {
+  .rights {
+    font-size: 12px;
+  }
+  .social-media a svg {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+  .social-media {
+    margin-block-start: 20px;
+    margin-block-end: 10px;
+  }
+}
+
+@media (max-width: 426px) {
+  .rights {
+    font-size: 10px;
+  }
+
+  .social-media a svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .social-media {
+    margin-block-start: 10px;
+    border: 2px solid transparent;
+    margin-block-end: 5px;
+    padding-block: 5px;
+    padding-inline: 10px;
+  }
+
+  .logo {
+    width: 150px;
+  }
+
+  body {
+    padding-block-start: 61.3px;
+  }
+
+  .log-in-btn {
+    gap: 2px;
+    font-size: 16px;
+    box-shadow: 0 0 5px var(--box-shadow), 0 0 10px var(--box-shadow-light);
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    &:hover {
+      animation: none;
+      box-shadow: 0 0 5px var(--red), 0 0 10px var(--box-shadow-light);
+      box-shadow: 0 0 5px var(--red), inset 0 0 10px var(--box-shadow-light);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      animation: none;
+      box-shadow: 0 0 5px var(--box-shadow), 0 0 10px var(--box-shadow-light);
+      box-shadow: 0 0 5px var(--box-shadow),
+        inset 0 0 10px var(--box-shadow-light);
+      transform: translateY(0px);
+    }
+  }
+
+  .log-in-btn svg {
+    width: 1.2em;
+    height: 1.2em;
+  }
+}
