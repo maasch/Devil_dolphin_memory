@@ -160,7 +160,9 @@ function showScore(score) {
 
 
         <a href="game.html?lv=${
-          score.roundPlayed >= 6 ? score.id + 1 : score.id
+          score.roundPlayed >= 6
+            ? Math.min(score.id + 1, levels.length)
+            : score.id
         }" class="bottom-overlay">
         Go again
          <svg
@@ -284,7 +286,9 @@ function showScore(score) {
         </div>
 
         <a href="game.html?lv=${
-          score.roundPlayed >= 6 ? score.id + 1 : score.id
+          score.roundPlayed >= 6
+            ? Math.min(score.id + 1, levels.length)
+            : score.id
         }" class="bottom-overlay">
         Go again
          <svg
